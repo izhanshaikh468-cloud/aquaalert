@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Report Submitted - AquaAlert{% endblock %}
+{% block content %}
+<section class="result-section">
+    <h2>✅ Report Submitted Successfully</h2>
+    <p class="subtitle">Our AI has analyzed your report:</p>
+
+    <div class="result-card">
+        <p><strong>Your description:</strong> {{ description }}</p>
+        {% if location %}<p><strong>Location:</strong> {{ location }}</p>{% endif %}
+
+        <div class="ai-tags">
+            <span class="tag tag-type">Issue Type: {{ issue_type }}</span>
+            <span class="tag tag-severity-{{ severity|lower }}">Severity: {{ severity }}</span>
+        </div>
+
+        <p class="ai-note">This classification was generated automatically by AquaAlert's AI model
+           based on the wording of your report, and has been added to the authority's priority queue.</p>
+    </div>
+
+    <div class="cta-buttons">
+        <a href="{{ url_for('report') }}" class="btn btn-secondary">Submit Another Report</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View Dashboard</a>
+    </div>
+</section>
+{% endblock %}

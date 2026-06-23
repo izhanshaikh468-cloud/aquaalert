@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - AquaAlert{% endblock %}
+{% block content %}
+<section class="dashboard-section">
+    <h2>Admin Dashboard</h2>
+    <p class="subtitle">Reports automatically sorted by AI-assigned severity (Critical first).</p>
+
+    <div class="stats-row">
+        <div class="stat-box"><span class="stat-num">{{ total }}</span><span class="stat-label">Total Reports</span></div>
+        <div class="stat-box stat-critical"><span class="stat-num">{{ critical_count }}</span><span class="stat-label">Critical Issues</span></div>
+        <div class="stat-box"><span class="stat-num">{{ pending_count }}</span><span class="stat-label">Pending</span></div>
+    </div>
+
+    {% if reports|length == 0 %}
+        <p class="empty-state">No reports submitted yet. <a href="{{ url_for('report') }}">Submit the first one</a>.</p>
+    {% else %}
+    <table class="reports-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Description</th>
+                <th>Location</th>
+                <th>Issue Type</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reports %}
+            <tr class="row-severity-{{ r['severity']|lower }}">
+                <td>{{ r['id'] }}</td>
+                <td class="desc-cell">{{ r['description'] }}</td>
+                <td>{{ r['location'] or '—' }}</td>
+                <td>{{ r['issue_type'] }}</td>
+                <td><span class="tag tag-severity-{{ r['severity']|lower }}">{{ r['severity'] }}</span></td>
+                <td>{{ r['status'] }}</td>
+                <td>{{ r['created_at'] }}</td>
+                <td class="actions-cell">
+                    {% if r['status'] != 'In Progress' %}
+                    <a href="{{ url_for('update_status', report_id=r['id'], new_status='In Progress') }}" class="action-link">Start</a>
+                    {% endif %}
+                    {% if r['status'] != 'Resolved' %}
+                    <a href="{{ url_for('update_status', report_id=r['id'], new_status='Resolved') }}" class="action-link">Resolve</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</section>
+{% endblock %}

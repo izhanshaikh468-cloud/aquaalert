@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Report an Issue - AquaAlert{% endblock %}
+{% block content %}
+<section class="form-section">
+    <h2>Report a Water Issue</h2>
+    <p class="subtitle">Describe the issue in detail — our AI will automatically classify and prioritize it.</p>
+
+    <form method="POST" action="{{ url_for('report') }}" class="report-form">
+        <label for="description">Describe the issue</label>
+        <textarea
+            id="description"
+            name="description"
+            rows="5"
+            placeholder="e.g. Sewage water is mixing with our drinking water supply, very bad smell since morning"
+            required></textarea>
+
+        <label for="location">Location (area / street / landmark)</label>
+        <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="e.g. Sector 12, near Ganesh Mandir, Pune">
+
+        <button type="submit" class="btn btn-primary">Submit Report</button>
+    </form>
+</section>
+{% endblock %}

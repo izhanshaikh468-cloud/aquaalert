@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}AquaAlert - Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>AquaAlert</h1>
+    <p class="tagline">AI-powered reporting and triage for water issues — built for SDG 6: Clean Water &amp; Sanitation</p>
+
+    <div class="hero-cards">
+        <div class="card">
+            <h3>🚱 The Problem</h3>
+            <p>Millions of water issue complaints — contamination, leakage, supply failure, sewage mixing —
+               get reported through unstructured channels and sit in the same unsorted queue.
+               A sewage contamination report should never wait behind a minor pipe drip.</p>
+        </div>
+        <div class="card">
+            <h3>🤖 The AI Solution</h3>
+            <p>AquaAlert uses a custom-trained Natural Language Processing model to automatically
+               classify each report's issue type and assign a severity level the moment it's submitted —
+               instantly surfacing critical health risks to authorities.</p>
+        </div>
+        <div class="card">
+            <h3>📊 The Impact</h3>
+            <p>Municipal teams get a live, AI-prioritized dashboard instead of a flat complaint list,
+               enabling faster response to the issues that matter most.</p>
+        </div>
+    </div>
+
+    <div class="cta-buttons">
+        <a href="{{ url_for('report') }}" class="btn btn-primary">Report a Water Issue</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">View Admin Dashboard</a>
+    </div>
+</section>
+{% endblock %}
